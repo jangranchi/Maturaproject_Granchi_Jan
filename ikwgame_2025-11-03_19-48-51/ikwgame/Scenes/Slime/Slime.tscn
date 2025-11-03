@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://cxvxbvgdx4f48"]
+
+[ext_resource type="Script" uid="uid://p33mpg7cffmr" path="res://Scenes/Slime/Slime.gd" id="1_h04m6"]
+[ext_resource type="Texture2D" uid="uid://cim4ldsfvk5q0" path="res://assets/Images/Slime.png" id="1_heuta"]
+[ext_resource type="PackedScene" uid="uid://ces8xask7epex" path="res://Scenes/XPOrb/XpOrb.tscn" id="2_mmf8u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h04m6"]
+size = Vector2(69, 43)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h04m6"]
+radius = 200.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmf8u"]
+size = Vector2(69, 43)
+
+[node name="Slime" type="CharacterBody2D" groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_h04m6")
+xp_drop_scene = ExtResource("2_mmf8u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["Enemy"]]
+texture = ExtResource("1_heuta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemy"]]
+position = Vector2(-4.5, -0.5)
+shape = SubResource("RectangleShape2D_h04m6")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_h04m6")
+
+[node name="SlimeHitbox" type="Area2D" parent="." groups=["Enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlimeHitbox"]
+position = Vector2(-4.5, -0.5)
+shape = SubResource("RectangleShape2D_mmf8u")

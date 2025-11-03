@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://b3n1gapye2vpc"]
+
+[ext_resource type="Script" uid="uid://cinie8byndjgy" path="res://Scenes/IKW/Ikw.tres.gd" id="1_l70mg"]
+[ext_resource type="Texture2D" uid="uid://pxl844rfgfb3" path="res://assets/Images/pixil-frame-0.png" id="2_dlbv1"]
+[ext_resource type="Texture2D" uid="uid://r45r7gupcb8x" path="res://assets/BG/ikw.png" id="2_vl4b5"]
+[ext_resource type="PackedScene" uid="uid://cc3srpmnq3yh4" path="res://Scenes/Projectile/Projectile.tscn" id="2_yvvgi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vl4b5"]
+size = Vector2(231, 195)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vl4b5"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlbv1"]
+bg_color = Color(0.915651, 0, 0.14917672, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dlbv1"]
+size = Vector2(230.00003, 200.00003)
+
+[node name="IKW" type="CharacterBody2D" groups=["Player"]]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_l70mg")
+projectile_scene = ExtResource("2_yvvgi")
+shoot_cooldown = 0.4
+
+[node name="PlasmaGun" type="Sprite2D" parent="."]
+position = Vector2(34.999996, -94.99999)
+scale = Vector2(1.3999999, 1.3999999)
+texture = ExtResource("2_dlbv1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.90735e-06, 2.38419e-07)
+shape = SubResource("RectangleShape2D_vl4b5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_vl4b5")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -180.0
+offset_top = -235.0
+offset_right = 179.99994
+offset_bottom = -195.0
+theme_override_styles/background = SubResource("StyleBoxFlat_vl4b5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dlbv1")
+max_value = 5.0
+value = 4.0
+show_percentage = false
+
+[node name="IKWHitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IKWHitbox"]
+position = Vector2(1.14440845e-05, 1.0132788e-05)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_dlbv1")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(100, -110)
+
+[connection signal="area_entered" from="IKWHitbox" to="." method="_on_area_2d_area_entered"]

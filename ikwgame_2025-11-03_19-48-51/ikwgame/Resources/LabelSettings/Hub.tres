@@ -1,0 +1,13 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://cc6tppludkmjb"]
+
+[ext_resource type="FontFile" uid="uid://clkkvutri1gvu" path="res://assets/Fonts/PixelatedEleganceRegular-ovyAA.ttf" id="1_shjxq"]
+
+[resource]
+font = ExtResource("1_shjxq")
+font_size = 72
+font_color = Color(0.364706, 0.756863, 0.447059, 1)
+outline_size = 3
+outline_color = Color(0.0898758, 0.229227, 0.119484, 1)
+shadow_size = 3
+shadow_color = Color(3.1285e-06, 0.58869, 0.508236, 1)
+shadow_offset = Vector2(2, 2)

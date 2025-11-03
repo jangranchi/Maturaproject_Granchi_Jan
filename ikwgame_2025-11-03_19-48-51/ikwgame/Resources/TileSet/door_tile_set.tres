@@ -1,0 +1,11 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://c3di3jokiqf8m"]
+
+[ext_resource type="Texture2D" uid="uid://n84py1c24m2u" path="res://assets/TileMap/pixil-frame-0.png" id="1_js0df"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ti6lw"]
+texture = ExtResource("1_js0df")
+texture_region_size = Vector2i(32, 32)
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_ti6lw")

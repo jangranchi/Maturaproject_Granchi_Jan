@@ -1,0 +1,194 @@
+[gd_scene load_steps=13 format=3 uid="uid://dviax2yk2hrlc"]
+
+[ext_resource type="Script" uid="uid://bc1v3bobg8n2f" path="res://Scenes/UpgradeStation/UpgradeStation.gd" id="1_e7ngj"]
+[ext_resource type="Texture2D" uid="uid://dq7cr7tnf7tcl" path="res://assets/BG/HubBG.png" id="2_vhyhu"]
+[ext_resource type="LabelSettings" uid="uid://cc6tppludkmjb" path="res://Resources/LabelSettings/Hub.tres" id="3_d456a"]
+[ext_resource type="Texture2D" uid="uid://pxl844rfgfb3" path="res://assets/Images/pixil-frame-0.png" id="3_hg3g5"]
+[ext_resource type="FontFile" uid="uid://clkkvutri1gvu" path="res://assets/Fonts/PixelatedEleganceRegular-ovyAA.ttf" id="5_dhw7g"]
+
+[sub_resource type="Animation" id="Animation_jip3a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qgjls"]
+resource_name = "flash"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.433333, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ffnsu"]
+_data = {
+&"RESET": SubResource("Animation_jip3a"),
+&"flash": SubResource("Animation_qgjls")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_d456a"]
+font = ExtResource("5_dhw7g")
+font_size = 72
+font_color = Color(3.946722e-06, 0.75245124, 0.75278974, 1)
+outline_size = 3
+outline_color = Color(0.0898758, 0.229227, 0.119484, 1)
+shadow_size = 3
+shadow_color = Color(3.1285e-06, 0.58869, 0.508236, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dhw7g"]
+font = ExtResource("5_dhw7g")
+font_size = 40
+font_color = Color(0.364706, 0.756863, 0.447059, 1)
+outline_size = 3
+outline_color = Color(0.0898758, 0.229227, 0.119484, 1)
+shadow_size = 3
+shadow_color = Color(3.1285e-06, 0.58869, 0.508236, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7a6bv"]
+font = ExtResource("5_dhw7g")
+font_size = 40
+font_color = Color(0.364706, 0.756863, 0.447059, 1)
+outline_size = 3
+outline_color = Color(0.0898758, 0.229227, 0.119484, 1)
+shadow_size = 3
+shadow_color = Color(3.1285e-06, 0.58869, 0.508236, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hg3g5"]
+font = ExtResource("5_dhw7g")
+font_size = 20
+font_color = Color(4.42803e-06, 0.898633, 0.778445, 1)
+outline_size = 3
+outline_color = Color(1.29953e-06, 0.293506, 0.250149, 1)
+shadow_size = 3
+shadow_color = Color(2.40654e-07, 0.339613, 0.290291, 1)
+
+[node name="UpgradeStation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e7ngj")
+
+[node name="UgradeBG" type="TextureRect" parent="."]
+layout_mode = 1
+offset_right = 1536.0
+offset_bottom = 1024.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_vhyhu")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 202.0
+offset_right = 532.0
+offset_bottom = 478.0
+texture = ExtResource("3_hg3g5")
+stretch_mode = 4
+
+[node name="StartLevelButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 659.0
+offset_top = 212.0
+offset_right = 979.0
+offset_bottom = 308.0
+
+[node name="BackLabel" type="Label" parent="."]
+layout_mode = 1
+offset_left = 700.0
+offset_top = 230.0
+offset_right = 924.0
+offset_bottom = 295.0
+text = "BACK"
+label_settings = ExtResource("3_d456a")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BackLabel"]
+libraries = {
+&"": SubResource("AnimationLibrary_ffnsu")
+}
+autoplay = "flash"
+
+[node name="UpgradeStationLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -422.0
+offset_top = 17.0
+offset_right = 434.0
+offset_bottom = 82.0
+grow_horizontal = 2
+text = "UPGRADE STATION"
+label_settings = SubResource("LabelSettings_d456a")
+
+[node name="Button_Health" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 124.0
+offset_top = -191.0
+offset_right = 467.0
+offset_bottom = -75.0
+grow_vertical = 2
+
+[node name="HealthLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 144.0
+offset_right = 551.0
+offset_bottom = 245.0
+text = "+1 Health
+(cost 10 XP)"
+label_settings = SubResource("LabelSettings_dhw7g")
+
+[node name="Button_Damage" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 124.0
+offset_top = 143.0
+offset_right = 467.0
+offset_bottom = 259.0
+grow_vertical = 2
+
+[node name="DamageLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 474.0
+offset_right = 579.0
+offset_bottom = 575.0
+text = "+1 Damage
+(cost 15 XP)"
+label_settings = SubResource("LabelSettings_7a6bv")
+
+[node name="Label_XP" type="Label" parent="."]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_hg3g5")
+
+[connection signal="pressed" from="StartLevelButton" to="." method="_on_start_level_button_pressed"]
